@@ -10,7 +10,7 @@ main :: IO ()
 main = do
   loadFile defaultConfig
   (currentYear, currentMonth) <- (\(x, y, _) -> (fromInteger x, y)) . toGregorian . utctDay <$> getCurrentTime
-  let yearMax = if currentMonth < 11 then currentYear - 1 else currentYear
+  let yearMax = if currentMonth < 12 then currentYear - 1 else currentYear
       yearPrompt = "Which year would you like to see?"
       yearErr = "Invalid year. Please enter a valid year between 2015 and " ++ show yearMax ++ "."
   putStrLn "Welcome to Advent of Code!"
