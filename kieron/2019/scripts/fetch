@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Download the puzzle input for one day into input/dayNN.txt.
+#
+# Needs your adventofcode.com session cookie, in $AOC_SESSION or in the
+# file .aoc-session. The year comes from the folder name (for example
+# 2019); set AOC_YEAR to change it. AoC asks automated tools to identify
+# themselves: set AOC_USER_AGENT to something with your contact details.
+#
+# usage: scripts/fetch DAY
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+if [[ $# -ne 1 || ! $1 =~ ^[0-9]+$ ]]; then
+  echo "usage: scripts/fetch DAY" >&2
+  exit 1
+fi
+day=$((10#$1))
+year=${AOC_YEAR:-$(basename "$PWD")}
+file=$(printf 'input/day%02d.txt' "$day")
+
+if [[ -s $file ]]; then
+  echo "$file exists, not downloading it again"
+  exit 0
+fi
+
+if [[ ! $year =~ ^[0-9]{4}$ ]]; then
+  echo "cannot get the year from the folder name '$year'; set AOC_YEAR" >&2
+  exit 1
+fi
+
+session=${AOC_SESSION:-}
+if [[ -z $session && -f .aoc-session ]]; then
+  session=$(tr -d '[:space:]' <.aoc-session)
+fi
+if [[ -z $session ]]; then
+  echo "no session cookie: set AOC_SESSION or put it in .aoc-session" >&2
+  exit 1
+fi
+
+mkdir -p input
+if curl --fail --silent --show-error \
+  --cookie "session=$session" \
+  --user-agent "${AOC_USER_AGENT:-aoc-haskell-harness}" \
+  --output "$file.tmp" \
+  "https://adventofcode.com/$year/day/$day/input"; then
+  mv "$file.tmp" "$file"
+  echo "saved $file"
+else
+  rm -f "$file.tmp"
+  echo "download failed (is the puzzle open, and is the cookie current?)" >&2
+  exit 1
+fi
