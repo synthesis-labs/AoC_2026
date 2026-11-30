@@ -1,0 +1,42 @@
+cabal-version: 3.0
+name:          aoc
+version:       0.1.0.0
+synopsis:      Advent of Code solutions
+build-type:    Simple
+
+common shared
+  default-language:   GHC2024
+  default-extensions:
+    MultiWayIf
+  ghc-options:        -Wall
+  build-depends:
+    , base        >=4.20 && <5
+    , containers
+
+library
+  import:          shared
+  hs-source-dirs:  src
+  exposed-modules:
+    AoC
+    AoC.Grid
+    AoC.Parse
+    AoC.Search
+    AoC.Util
+    Days
+    -- BEGIN DAYS (managed by scripts/new-day)
+    -- END DAYS
+  build-depends:
+    , array
+    , megaparsec
+    , mtl
+    , split
+    , lens
+
+executable aoc
+  import:         shared
+  hs-source-dirs: app
+  main-is:        Main.hs
+  ghc-options:    -rtsopts
+  build-depends:
+    , aoc
+    , directory
