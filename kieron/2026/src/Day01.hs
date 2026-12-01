@@ -22,10 +22,10 @@ getMin input count = map head (take count (sortOn (length) (group (sortBy compar
 
 
 part1 :: Input -> Int
-part1 = foldl (\acc x -> acc * x) 1 . (`getMax` 3)
+part1 = foldl ((*)) 1 . (`getMax` 3)
 
 part2 :: Input -> Int
-part2 = foldl (\acc x -> acc * x) 1 . (`getMin` 3)
+part2 = foldl ((*)) 1 . (`getMin` 3)
 
 -- | Examples from the puzzle text: input, expected part 1, expected part 2.
 examples :: [Example]
@@ -64,5 +64,5 @@ examples =
         ]
       )
       (Just "186276")
-      Nothing
+      (Just "193050")
   ]
