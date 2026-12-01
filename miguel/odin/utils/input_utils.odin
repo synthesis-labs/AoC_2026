@@ -59,7 +59,7 @@ download_input :: proc(year: int, day: int) -> []byte {
 		handle,
 		.COOKIE,
 		cstring(
-			"session=53616c7465645f5f64c48db7cb0a1a5c5929feddf732dd31ee114eb7e06cb36b0b5c33341c7b858542efc01d1b3863a51f82c222937c1ae3919e6061c0db14b0; ",
+			"session=>ADD SESSION<; ",
 		),
 	)
 
