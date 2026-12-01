@@ -14,18 +14,6 @@ type Input = [Int]
 parse :: String -> Input
 parse = ints
 
-getMax' :: [Int] -> Maybe Int -> [Int]
-getMax' input number = map head (take count (sortOn ))
-  let a = group (sortBy compare input)
-      b = sortOn (Down . length) a
-      c = take count b
-      d = map head c
-  d
-  where
-    count = case number of
-      Just x -> x
-      Nothing -> 1
-
 getMax :: [Int] -> Maybe Int -> [Int]
 getMax input number = do
   let a = group (sortBy compare input)
@@ -49,13 +37,6 @@ getMin input number = do
     count = case number of
       Just x -> x
       Nothing -> 1
-
--- getMax input number = take count (sortBy (comparing Down) (group input))
---   where 
---     count = case number of
---       Just x -> x
---       Nothing -> 1
-
   
 
 part1 :: Input -> Int
