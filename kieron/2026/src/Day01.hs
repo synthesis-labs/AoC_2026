@@ -14,36 +14,18 @@ type Input = [Int]
 parse :: String -> Input
 parse = ints
 
-getMax :: [Int] -> Maybe Int -> [Int]
-getMax input number = do
-  let a = group (sortBy compare input)
-      b = sortOn (Down . length) a
-      c = take count b
-      d = map head c
-  d
-  where
-    count = case number of
-      Just x -> x
-      Nothing -> 1
+getMax :: [Int] -> Int -> [Int]
+getMax input count = map head (take count (sortOn (Down . length) (group (sortBy compare input))))
 
-getMin :: [Int] -> Maybe Int -> [Int]
-getMin input number = do
-  let a = group (sortBy compare input)
-      b = sortOn (length) a
-      c = take count b
-      d = map head c
-  d
-  where
-    count = case number of
-      Just x -> x
-      Nothing -> 1
-  
+getMin :: [Int] -> Int -> [Int]
+getMin input count = map head (take count (sortOn (length) (group (sortBy compare input))))
+
 
 part1 :: Input -> Int
-part1 = foldl (\acc x -> acc * x) 1 . (`getMax` Just 3)
+part1 = foldl (\acc x -> acc * x) 1 . (`getMax` 3)
 
 part2 :: Input -> Int
-part2 = foldl (\acc x -> acc * x) 1 . (`getMin` Just 3)
+part2 = foldl (\acc x -> acc * x) 1 . (`getMin` 3)
 
 -- | Examples from the puzzle text: input, expected part 1, expected part 2.
 examples :: [Example]
