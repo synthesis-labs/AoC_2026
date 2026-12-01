@@ -1,7 +1,7 @@
 module Day01 (solution, parse, part1, part2) where
 
 import AoC
-import Data.List (sortBy, nub, group, sortOn)
+import Data.List (sortBy, nub, group, sortOn, sort)
 import Data.Ord (comparing, Down (..))
 
 -- import AoC.Parse
@@ -14,36 +14,17 @@ type Input = [Int]
 parse :: String -> Input
 parse = ints
 
-getMax :: [Int] -> Maybe Int -> [Int]
-getMax input number = do
-  let a = group (sortBy compare input)
-      b = sortOn (Down . length) a
-      c = take count b
-      d = map head c
-  d
-  where
-    count = case number of
-      Just x -> x
-      Nothing -> 1
+getMax :: Int -> [Int] -> [Int]
+getMax count = map head . take count . sortOn (Down . length) . group . sort
 
-getMin :: [Int] -> Maybe Int -> [Int]
-getMin input number = do
-  let a = group (sortBy compare input)
-      b = sortOn (length) a
-      c = take count b
-      d = map head c
-  d
-  where
-    count = case number of
-      Just x -> x
-      Nothing -> 1
-  
+getMin :: Int -> [Int] -> [Int]
+getMin count = map head . take count . sortOn length . group . sort
 
 part1 :: Input -> Int
-part1 = foldl (\acc x -> acc * x) 1 . (`getMax` Just 3)
+part1 = foldl ((*)) 1 . getMax 3
 
 part2 :: Input -> Int
-part2 = foldl (\acc x -> acc * x) 1 . (`getMin` Just 3)
+part2 = foldl ((*)) 1 . getMin 3
 
 -- | Examples from the puzzle text: input, expected part 1, expected part 2.
 examples :: [Example]
@@ -82,5 +63,5 @@ examples =
         ]
       )
       (Just "186276")
-      Nothing
+      (Just "193050")
   ]
