@@ -1,5 +1,6 @@
 module Util.AOCHttpUtils (fetchData) where
 
+import Control.Exception
 import Control.Monad (unless)
 import Data.ByteString qualified as B
 import Data.ByteString.Char8 qualified as C8
@@ -30,14 +31,14 @@ fetchData (year, day) = do
     exists <- Dir.doesFileExist (yearDir <> local_file)
     unless exists $ downloadFile (year, day) (yearDir <> local_file)
   byteStrData <- B.readFile (yearDir <> local_file)
-  pure $ (T.strip . TE.decodeUtf8) byteStrData
+  evaluate . T.strip . TE.decodeUtf8 $ byteStrData
 
 downloadFile :: AOCYearDay -> String -> IO ()
 downloadFile (year, day) filename = do
   let url = "https://adventofcode.com/" <> show year <> "/day/" <> show day <> "/input"
   cookie <- getEnv "COOKIE"
   req <- HTTP.parseRequest url
-  let req0 = req {HTTP.requestHeaders = [(hCookie, C8.pack cookie)]}
+  let req0 = req{HTTP.requestHeaders = [(hCookie, C8.pack cookie)]}
   manager <- HTTP.newManager tlsManagerSettings
   resp <- HTTP.httpLbs req0 manager
   let body :: String = LC8.unpack $ HTTP.responseBody resp
