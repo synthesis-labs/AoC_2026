@@ -6,7 +6,7 @@ module Handy where
 
 import qualified Data.ByteString.Char8      as Char8 (pack)
 import qualified Data.ByteString.Lazy.Char8 as LChar8 (unpack)
-import qualified Data.Map                   as Map
+import qualified Data.Map.Strict            as Map
 import           Data.MemoTrie              (HasTrie (..), (:->:))
 import qualified Data.Set                   as Set
 import           Network.HTTP.Client        (httpLbs, newManager, parseRequest,
@@ -24,7 +24,7 @@ import           System.IO                  (IOMode (ReadMode), hGetContents,
 import           Text.Megaparsec            (MonadParsec, ParsecT, getSourcePos,
                                              runParserT, some, sourceColumn,
                                              sourceLine, unPos)
-import           Text.Megaparsec.Char       (digitChar)
+import           Text.Megaparsec.Char       (char, digitChar)
 import           Text.Megaparsec.Error      (errorBundlePretty)
 
 -- Most practically useful Parser in any context
@@ -78,6 +78,9 @@ sourcex = (\p -> unPos (sourceColumn p) - 1) <$> getSourcePos
 
 num :: MonadParser m => m Int
 num = read <$> some digitChar
+
+negativenum :: MonadParser m => m Int
+negativenum = (char '-') *> ((*(-1)) <$> num)
 
 printXY :: Char -> (a -> Char) -> Map XY a -> String
 printXY def f m =
@@ -142,6 +145,8 @@ divisors n = [x | x <- [1..(n-1)], n `rem` x == 0]
 allEqual :: (Eq a) => [a] -> Bool
 allEqual xs = length (group xs) <= 1
 
+freqs :: Ord a => [a] -> [(a, Int)]
+freqs = sortOn (Down . snd) . Map.toList . Map.fromListWith (+) . fmap (,1)
 
 --
 -- Some extra HasTrie instances
