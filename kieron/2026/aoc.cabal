@@ -24,6 +24,8 @@ library
     AoC.Util
     Days
     -- BEGIN DAYS (managed by scripts/new-day)
+    Day01
+    Day02
     -- END DAYS
   build-depends:
     , array

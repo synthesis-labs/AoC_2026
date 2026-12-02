@@ -1,15 +1,16 @@
 {-# LANGUAGE UndecidableInstances #-}
 
-module Model
-  ( AOCShow (..),
-    AOCInputData,
-    AOCYearDay,
-    AOCYearDays,
-    AOCDayImpl (..),
-    AOCDaySolution (..),
-    AOCResultStatRecord (..),
-    AOCResultStat,
-  )
+module Model (
+  AOCShow (..),
+  AOCInputData,
+  AOCYearDay,
+  AOCYearDays,
+  AOCDayImpl (..),
+  AOCDaySolution (..),
+  AOCResultStatRecord (..),
+  AOCResultStat,
+  PartSolution,
+)
 where
 
 import Data.Text qualified as T
@@ -64,11 +65,11 @@ data AOCDaySolution
   | AOCDayPartsSolution PartSolution PartSolution
 
 data AOCResultStatRecord = ResultStatRecord
-  { day :: Day,
-    p1SolValue :: PartSolutionValue,
-    p1SolTime :: PartSolutionTime,
-    p2SolValue :: PartSolutionValue,
-    p2SolTime :: PartSolutionTime
+  { day :: Day
+  , p1SolValue :: PartSolutionValue
+  , p1SolTime :: PartSolutionTime
+  , p2SolValue :: PartSolutionValue
+  , p2SolTime :: PartSolutionTime
   }
   deriving (Show)
 
