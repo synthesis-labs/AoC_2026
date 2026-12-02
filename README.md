@@ -2,7 +2,7 @@
 
 # How to take part?
 1. Signup for Advent of Code [here](https://adventofcode.com) (using your github account is best)
-1. Join our Labs leaderboard, using join code - `2306561-242f2386` (it is [here](https://adventofcode.com/2026/leaderboard/private/view/2306561))
+1. Ask in the Synthesis Advent of Code community on Viva Engage for the Labs leaderboard join code.
 1. Join the Synthesis Teams [here](https://teams.cloud.microsoft/l/message/19:585b6ca2e2db4a5891effc453318206d@thread.skype/1794326998351?tenantId=94cfdb85-3d23-4849-a066-5cdad965ccd8&groupId=4f1b96eb-0ad7-44d2-b9e1-d47c860dab44&parentMessageId=1794326998351&teamName=Synthesis&channelName=General&createdTime=1794326998351)
 1. If you would like to share your solutions please feel free to create yourself a folder (maybe with your name, e.g. "tom") and push (or PR first and we will add you as a contributor thereafter)
 
