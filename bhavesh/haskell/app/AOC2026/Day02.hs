@@ -4,6 +4,8 @@ module AOC2026.Day02 (
 )
 where
 
+import Data.List (group, sortBy)
+import Data.Ord (comparing)
 import Data.Text qualified as T
 
 part1 :: T.Text -> Int
@@ -12,9 +14,8 @@ part1 input = calcDist 0 road 0 $ T.unpack input
   road = cycle "roygbv"
 
 part2 :: T.Text -> Int
-part2 input = (+ 6) $ calcDist 0 road 0 bestInput
+part2 input = sum $ (\e -> (length e * 6) - 1) <$> group bestInput
  where
-  road = cycle "roygbv"
   bestInput = getBestProgram $ T.unpack input
 
 calcDist :: Int -> String -> Int -> String -> Int
@@ -24,12 +25,6 @@ calcDist d road pointer (x : xs)
   | otherwise = calcDist (d + 1) road (pointer + 1) (x : xs)
 
 getBestProgram :: [Char] -> [Char]
-getBestProgram program = rs <> vs <> bs <> gs <> ys <> os
+getBestProgram = sortBy (comparing rank)
  where
-  rs = filter (== 'r') program
-  vs = filter (== 'v') program
-  bs = filter (== 'b') program
-  gs = filter (== 'g') program
-  ys = filter (== 'y') program
-  os = filter (== 'o') program
-
+  rank w = length $ takeWhile (/= w) "rvbgyo"
