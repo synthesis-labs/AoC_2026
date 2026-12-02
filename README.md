@@ -12,31 +12,31 @@ Any issues please reach out to Mike, Tom, Kieron, Archie, Tjaard, Bhavesh, Marai
 
 This year our judges will be **Claude** :robot: and **Tom** :elf: - so make sure your solutions impress both humans and machines!
 
-## Award 1: *The Thing of Beauty*
+## <img src="awards/banners/01-the-thing-of-beauty.webp" width="480" alt="Award 1: The Thing of Beauty">
 
 > the cleanest and most elegant solution that makes our jaws drop
 
-## Award 2: *The Absolute Pits* 
+## <img src="awards/banners/02-the-absolute-pits.webp" width="480" alt="Award 2: The Absolute Pits">
 
 > the most criminally insane solution that defies logic, but somehow works?
 
-## Award 3: *Eye of the Beholder*
+## <img src="awards/banners/03-eye-of-the-beholder.webp" width="480" alt="Award 3: Eye of the Beholder">
 
 > the most idiomatic solution capturing the spirit of the language chosen
 
-## Award 4: *The Rube Goldberg*
+## <img src="awards/banners/04-the-rube-goldberg.webp" width="480" alt="Award 4: The Rube Goldberg">
 
 > that solution that simply had to show off
 
-## Award 5: *The Ultimate Beast*
+## <img src="awards/banners/05-the-ultimate-beast.webp" width="480" alt="Award 5: The Ultimate Beast">
 
 > the individual who simply crushed it
 
-## Award 6: *The Shameless Shortcutter*
+## <img src="awards/banners/06-the-shameless-shortcutter.webp" width="480" alt="Award 6: The Shameless Shortcutter">
 
 > the least effort for the most stars - a library that does it all, a hard-coded answer, or an AI that wrote the lot (own up to it!)
 
-## Award 7: *The Greenhorn*
+## <img src="awards/banners/07-the-greenhorn.webp" width="480" alt="Award 7: The Greenhorn">
 
 > the first-timer who made the best go of it
 
