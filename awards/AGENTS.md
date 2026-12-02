@@ -22,6 +22,13 @@ For a revision, attach the current badge as the edit target. Describe the specif
 
 Save the badge as `badges/NN-title-in-lowercase.png`, using the award number and hyphens between words. Check the cream rim against a dark background for stray pixels and clipped stitches.
 
+For sharing, export the round badges as transparent WebP thumbnails with a maximum edge of 1024 pixels. Run this from the directory containing this guide.
+
+```sh
+mkdir -p badges/thumbnails
+magick mogrify -path badges/thumbnails -thumbnail '1024x1024>' -strip -quality 76 -format webp badges/*.png
+```
+
 ## Make a README banner
 
 Attach `banners/06-the-shameless-shortcutter.webp` as the layout reference and the award's round cutout as the motif reference. Enable transparent output.
