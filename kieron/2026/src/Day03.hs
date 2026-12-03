@@ -30,8 +30,8 @@ findSquares forest =  [ point
                           && Map.member (x2, y2) forest'
                       ]
                       where
-                        points = Map.keys (Map.filter (== '#') forest)
                         forest' = Map.filter (== '#') forest
+                        points = Map.keys forest'
                         maxSize = snd (maximumBy (comparing snd) points)
 
 findRotatedSquares :: Grid -> [Point]
@@ -49,8 +49,8 @@ findRotatedSquares forest =   [ point
                                   && (dx,dy) /= (0,0)
                               ]
                               where
-                                points = Map.keys (Map.filter (== '#') forest)
                                 forest' = Map.filter (== '#') forest
+                                points = Map.keys forest'
                                 maxSize = snd (maximumBy (comparing snd) points)
 
 
