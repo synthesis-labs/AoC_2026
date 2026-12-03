@@ -26,6 +26,7 @@ library
     -- BEGIN DAYS (managed by scripts/new-day)
     Day01
     Day02
+    Day03
     -- END DAYS
   build-depends:
     , array
