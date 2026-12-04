@@ -4,7 +4,7 @@ module AOC2026.Day02 (
 )
 where
 
-import Data.List (group, sortBy)
+import Data.List (sortBy)
 import Data.Map qualified as M
 import Data.Ord (comparing)
 import Data.Text qualified as T
@@ -13,7 +13,7 @@ part1 :: T.Text -> Int
 part1 input = calcDist 0 'r' $ T.unpack input
 
 part2 :: T.Text -> Int
-part2 input = sum $ (\e -> (length e * 6) - 1) <$> group bestInput
+part2 input = calcDist 0 'r' bestInput
  where
   bestInput = sortBy (comparing rank) (T.unpack input)
   rank w = length $ takeWhile (/= w) "rvbgyo"
