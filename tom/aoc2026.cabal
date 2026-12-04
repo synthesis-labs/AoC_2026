@@ -9,7 +9,7 @@ build-type: Simple
 extra-doc-files: CHANGELOG.md
 
 common warnings
-  ghc-options: -Wall
+  ghc-options: -Wall -threaded -rtsopts -with-rtsopts=-N -O
 
 executable aoc2026
   import: warnings
@@ -21,7 +21,10 @@ executable aoc2026
     Day04_2019
     Day05_2019
     Day01
+    Day02
+    Day03
     Handy
+    Fancy
     Play
 
   default-extensions:
@@ -30,9 +33,16 @@ executable aoc2026
     QuasiQuotes
     TemplateHaskell
 
+  -- only bring in clock from base (rerebase is our prelude)
+  mixins: base (GHC.Clock)
+
   build-depends:
     MemoTrie,
+    ansi-terminal,
     astar,
+    async,
+    base,
+    concurrent-output,
     directory,
     h-raylib,
     hmatrix,
@@ -51,6 +61,7 @@ executable aoc2026
     vector,
     lens,
     containers,
+    template-haskell
 
   hs-source-dirs: app
   default-language: GHC2024

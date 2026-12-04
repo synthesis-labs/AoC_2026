@@ -6,10 +6,12 @@ import Data.IntMap.Strict (IntMap)
 import Data.IntMap.Strict qualified as IntMap
 import Day01 qualified
 import Day02 qualified
+import Day03 qualified
 
 days :: IntMap Solution
 days =
   IntMap.fromList
     [ (1, Day01.solution)
     , (2, Day02.solution)
+    , (3, Day03.solution)
     ]
