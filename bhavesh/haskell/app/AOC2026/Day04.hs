@@ -1,27 +1,27 @@
-
 module AOC2026.Day04 (
   part1,
   part2,
 )
 where
 
-import Data.Map qualified as M
-import Data.Set qualified as S
+import Control.Monad (foldM)
+import Data.IntMap qualified as M
+import Data.Maybe (isJust)
 import Data.Text qualified as T
 
 part1 :: T.Text -> Int
-part1 input = foldr (\s acc -> acc + shortestSequence s) 0 $ lines $ T.unpack input
+part1 = foldr ((+) . shortestSequence) 0 . lines . T.unpack
 
 part2 :: T.Text -> Int
 part2 = shortestSequence . concat . lines . T.unpack
 
 shortestSequence :: String -> Int
-shortestSequence barcode = go 1
+shortestSequence barcode = until fits (+ 1) 1
  where
-  xs = [0 .. length barcode]
-  go n
-    | any (> 1) counts = go (n + 1)
-    | otherwise = M.size counts
+  fits n = isJust $ foldM (step n) (0, M.empty) barcode
+  step n (col, seen) c
+    | c == '?' = Just (next, seen)
+    | Just c' <- M.lookup col seen, c' /= c = Nothing
+    | otherwise = Just (next, M.insert col c seen)
    where
-    cols = (\(c, v) -> (c, [v])) <$> zip [x `mod` n | x <- xs] barcode
-    counts = M.map (S.size . S.fromList . filter (/= '?')) $ M.fromListWith (++) cols
+    next = if col + 1 == n then 0 else col + 1
