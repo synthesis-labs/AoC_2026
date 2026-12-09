@@ -74,6 +74,7 @@ executable aoc2026haskell
     AOC2026.Day03
     AOC2026.Day04
     AOC2026.Day05
+    AOC2026.Day06
     AOC2026.Module
     Model
     Util.AOCHttpUtils
