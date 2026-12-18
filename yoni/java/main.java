@@ -8,8 +8,8 @@ public class main {
 //        new day6();
 //        new day7();
 //        new day8();
-        new day9();
-//        new day10();
+//        new day9();
+        new day10();
 //        new day11();
 //        new day12();
     }
