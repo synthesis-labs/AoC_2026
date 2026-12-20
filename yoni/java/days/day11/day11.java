@@ -23,6 +23,7 @@ public class day11 {
         return ""+accumulator;
     }
 
+    // Admission: For Task 2 I did get some help for the logic for how to figure it out from AI, but the coding I did myself. I first tried to brute force it, but realised there were over 9.22 Quintillion iterations
     public String task2() {
         TreeMap<BigInteger, Long> counts = new TreeMap<>();
 
